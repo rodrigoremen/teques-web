@@ -1,0 +1,56 @@
+---
+const images = [
+  {
+    src: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?q=80&w=2071&auto=format&fit=crop",
+    alt: "Sala de estar moderna"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?q=80&w=2070&auto=format&fit=crop",
+    alt: "Alberca privada"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1598928506311-c55ded91a20c?q=80&w=2070&auto=format&fit=crop",
+    alt: "Habitación principal"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1560185007-cde436f6a4d0?q=80&w=2070&auto=format&fit=crop",
+    alt: "Jardín amplio"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1556912172-45b7abe8b7e1?q=80&w=2070&auto=format&fit=crop",
+    alt: "Cocina equipada"
+  },
+  {
+    src: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?q=80&w=2070&auto=format&fit=crop",
+    alt: "Vista al atardecer"
+  }
+];
+---
+
+<section id="gallery" class="py-20 bg-gray-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-4">Explora la Casa</h2>
+      <p class="text-xl text-gray-600 max-w-2xl mx-auto">
+        Cada rincón está diseñado para tu descanso y diversión.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {images.map((image, index) => (
+        <div class={`group relative overflow-hidden rounded-2xl shadow-lg aspect-[4/3] cursor-pointer ${index === 0 ? 'md:col-span-2 md:row-span-2 md:aspect-auto' : ''}`}>
+          <img 
+            src={image.src} 
+            alt={image.alt} 
+            class="w-full h-full object-cover transform transition duration-500 group-hover:scale-110"
+            loading="lazy"
+          />
+          <div class="absolute inset-0 bg-black/20 group-hover:bg-black/40 transition duration-300"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-6 translate-y-full group-hover:translate-y-0 transition duration-300">
+            <p class="text-white font-semibold text-lg">{image.alt}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
